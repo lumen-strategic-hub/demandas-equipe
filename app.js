@@ -69,6 +69,19 @@ function desenha(){
     </button>`}).join("");
   document.querySelectorAll(".person").forEach(b=>b.onclick=()=>{sel=sel===b.dataset.p?"":b.dataset.p;$("fP").value=sel;desenha()});
 
+  const SEMC="Interno (sem cliente)", C={};
+  D.forEach(x=>{const k=x.c||SEMC, o=C[k]||(C[k]={k,n:0,h:0,wk:0,who:{}}), v=x.h||0;
+    o.n++; o.h+=v; if(x.week)o.wk+=v; if(v)o.who[x.r[0]]=(o.who[x.r[0]]||0)+v;});
+  const CL=Object.values(C).sort((a,b)=>b.h-a.h), maxC=Math.max(1,...CL.map(x=>x.h)), totC=CL.reduce((a,x)=>a+x.h,0)||1, selC=$("fC").value;
+  $("cli").innerHTML=CL.map(x=>{
+    const who=Object.entries(x.who).sort((a,b)=>b[1]-a[1]).map(([p,v])=>p+" "+fh(v)).join(" · ");
+    return `<button class="crow ${selC===(x.k===SEMC?"-":x.k)?"on":""}" data-c="${esc(x.k===SEMC?"-":x.k)}">
+      <div class="cn">${esc(x.k)}<small>${x.n} demanda${x.n>1?"s":""} · ${Math.round(x.h/totC*100)}% do total</small></div>
+      <div><div class="cbar"><i style="width:${x.wk/maxC*100}%;background:var(--gold)"></i><i style="width:${(x.h-x.wk)/maxC*100}%;background:var(--todo)"></i></div><div class="cwho">${esc(who||"sem horas estimadas")}</div></div>
+      <div class="cnum">${fh(x.h)}<small>${fh(x.wk)} até sexta</small></div>
+    </button>`}).join("");
+  document.querySelectorAll(".crow").forEach(b=>b.onclick=()=>{$("fC").value=$("fC").value===b.dataset.c?"":b.dataset.c;desenha()});
+
   const hr=x=>sel&&x.r[0]!==sel?0:x.h;
   const q=$("fQ").value.trim().toLowerCase(), s=$("fS").value, c=$("fC").value, L=$("fL").value;
   const rows=D.filter(x=>(!sel||x.r.includes(sel))&&(!s||x.g===s)&&(!c||(c==="-"?!x.c:x.c===c))&&(!L||(L==='a'?x.late:L==='h'?x.hoje:(x.late||x.hoje)))&&(!q||(x.t+" "+x.c+" "+x.p).toLowerCase().includes(q)))
