@@ -51,7 +51,9 @@ h2{font:700 17px Manrope,sans-serif;margin:34px 0 12px;color:var(--gold);letter-
 .crow:hover,.crow.on{background:var(--card2)}
 .crow .cn{font-weight:600}
 .crow .cn small{display:block;font-weight:400;color:var(--mut);font-size:12.5px;margin-top:2px}
-.cbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#0b1422}
+.cbar{display:flex;height:12px;border-radius:6px;background:#0b1422;position:relative}
+.cbar i:first-of-type{border-radius:6px 0 0 6px}
+.cbar b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--txt);border-radius:2px}
 .cbar i{display:block;height:100%}
 .cwho{color:var(--mut);font-size:12.5px;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cnum{text-align:right;font:800 18px Manrope,sans-serif;font-variant-numeric:tabular-nums}
@@ -113,10 +115,12 @@ label.tg{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13.5
   <div class="legend">
     <span><i style="background:var(--gold)"></i>Vence até sexta</span>
     <span><i style="background:var(--todo)"></i>Depois desta semana ou sem prazo</span>
-    <span>Toque num cliente para ver só as demandas dele.</span>
+    <span><i style="background:var(--txt);width:2px;height:12px;border-radius:2px"></i>Teto da semana</span>
+    <span><i style="background:var(--red)"></i>Passou do teto</span>
+    <span>Toque num cliente para ver as demandas dele.</span>
   </div>
 
-  <h2>Demandas</h2>
+  <h2 id="lista">Demandas</h2>
   <div class="filters">
     <select id="fP" aria-label="Pessoa"></select>
     <select id="fS" aria-label="Status"></select>
@@ -131,7 +135,8 @@ label.tg{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13.5
     Estimativa = só o tempo de mão na massa do responsável. Passar a tarefa adiante ou cobrar conta 5 minutos. Acompanhar conta 0: a demanda fica no radar, mas não toma tempo (vale para toda demanda com status "Acompanhar"). O tempo de terceirizados e de espera pelo cliente não entra. A IA sugere e o responsável corrige no campo <b>Estimativa</b> do Notion, escrevendo do jeito que fala: "15 min", "1 hora", "1h30".<br>
     Demanda com mais de um responsável: as horas vão inteiras para o primeiro nome (quem executa); os demais só acompanham e ficam com 0. Demanda recorrente conta as horas de uma ocorrência.<br>
     "Para hoje" soma as horas das demandas atrasadas com as que têm prazo hoje; fica vermelho quando passa de 8h, sinal de que há datas para realocar no Notion.<br>
-    "Esforço por cliente" soma as horas das demandas abertas ligadas a cada cliente (as internas ficam em Lumen Hub ou em "Interno, sem cliente") e mostra com quem estão.<br>
+    "Esforço por cliente" soma as horas das demandas abertas ligadas a cada cliente (as internas ficam em Lumen Hub ou em "Interno, sem cliente") e mostra com quem estão. O percentual é a fatia do cliente em todas as horas em aberto da equipe, sem recorte de semana ou mês.<br>
+    "Teto" é o máximo de horas por semana para cada cliente, proporcional ao que ele paga. Compara com o que vence até sexta; passou do teto, a linha fica vermelha.<br>
     "Vence até sexta" soma o que está atrasado com o que tem prazo até o fim desta semana.
   </div>
 </div>

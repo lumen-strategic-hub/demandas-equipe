@@ -23,6 +23,7 @@ filtro = {"and": [{"property": "Status", "status": {"does_not_equal": "Finalizad
                   {"or": [{"property": "Responsável", "people": {"contains": i}} for i in EQUIPE]}]}
 JS = r"""
 const EQUIPE = %s;
+const TETO = %s;
 const parse = (txt) => {
   if (txt == null) return null;
   const t = String(txt).trim().toLowerCase().replace(/,/g, '.');
@@ -63,8 +64,8 @@ for (const it of $('Notion — demandas').all()) for (const p of (it.json.result
   });
 }
 const agora = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(',', '');
-return [{ json: { atualizado: agora, aoVivo: true, demandas: out } }];
-""" % json.dumps(EQUIPE, ensure_ascii=False)
+return [{ json: { atualizado: agora, aoVivo: true, teto: TETO, demandas: out } }];
+""" % (json.dumps(EQUIPE, ensure_ascii=False), json.dumps(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tetos.json")))["tetos"], ensure_ascii=False))
 PATH = "demandas-equipe-ao-vivo-5127"
 nodes = [
  {"parameters": {"httpMethod": "GET", "path": PATH, "responseMode": "responseNode", "options": {}},

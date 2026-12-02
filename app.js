@@ -11,10 +11,11 @@ const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+Stri
 const hoje=new Date(), HOJE=iso(hoje);
 const sex=new Date(hoje); sex.setDate(hoje.getDate()+((5-hoje.getDay()+7)%7)); const SEXTA=iso(sex);
 const fd=d=>d?d.slice(8,10)+"/"+d.slice(5,7):"sem prazo";
-let D=[], sel="";
+let D=[], sel="", TETO={};
 
 const AOVIVO="https://n8nwebhook.paulamunhoz.online/webhook/demandas-equipe-ao-vivo-5127";
 function carrega(j,vivo){
+  TETO=j.teto||{};
   D=j.demandas.map(x=>({...x,h:x.s==="Acompanhar"?0:x.h,g:GRUPO[x.s]||"todo",late:!!x.d&&x.d<HOJE,hoje:x.d===HOJE,week:!!x.d&&x.d<=SEXTA}));
   $("upd").textContent=vivo?"Ao vivo · lido do Notion em "+j.atualizado+" · recarregue a página para atualizar":"Cópia de "+j.atualizado+" (o ao vivo não respondeu; recarregue para tentar de novo)";
   montaFiltros(); desenha();
@@ -74,13 +75,14 @@ function desenha(){
     o.n++; o.h+=v; if(x.week)o.wk+=v; if(v)o.who[x.r[0]]=(o.who[x.r[0]]||0)+v;});
   const CL=Object.values(C).sort((a,b)=>b.h-a.h), maxC=Math.max(1,...CL.map(x=>x.h)), totC=CL.reduce((a,x)=>a+x.h,0)||1, selC=$("fC").value;
   $("cli").innerHTML=CL.map(x=>{
+    const tt=TETO[x.k]!=null?TETO[x.k]:null, over=tt!=null&&x.wk>tt;
     const who=Object.entries(x.who).sort((a,b)=>b[1]-a[1]).map(([p,v])=>p+" "+fh(v)).join(" · ");
     return `<button class="crow ${selC===(x.k===SEMC?"-":x.k)?"on":""}" data-c="${esc(x.k===SEMC?"-":x.k)}">
-      <div class="cn">${esc(x.k)}<small>${x.n} demanda${x.n>1?"s":""} · ${Math.round(x.h/totC*100)}% do total</small></div>
-      <div><div class="cbar"><i style="width:${x.wk/maxC*100}%;background:var(--gold)"></i><i style="width:${(x.h-x.wk)/maxC*100}%;background:var(--todo)"></i></div><div class="cwho">${esc(who||"sem horas estimadas")}</div></div>
-      <div class="cnum">${fh(x.h)}<small>${fh(x.wk)} até sexta</small></div>
+      <div class="cn">${esc(x.k)}<small>${x.n} demanda${x.n>1?"s":""} · ${Math.round(x.h/totC*100)}% das horas em aberto</small></div>
+      <div><div class="cbar">${tt!=null?`<b style="left:${Math.min(100,tt/maxC*100)}%"></b>`:""}<i style="width:${x.wk/maxC*100}%;background:${over?"var(--red)":"var(--gold)"}"></i><i style="width:${(x.h-x.wk)/maxC*100}%;background:var(--todo)"></i></div><div class="cwho">${esc(who||"sem horas estimadas")}</div></div>
+      <div class="cnum">${fh(x.h)}<small>em aberto</small><small class="${over?"late":""}">${fh(x.wk)} até sexta${tt!=null?" · teto "+fh(tt):""}</small>${over?`<small class="late">passou ${fh(x.wk-tt)} do teto</small>`:""}</div>
     </button>`}).join("");
-  document.querySelectorAll(".crow").forEach(b=>b.onclick=()=>{$("fC").value=$("fC").value===b.dataset.c?"":b.dataset.c;desenha()});
+  document.querySelectorAll(".crow").forEach(b=>b.onclick=()=>{const liga=$("fC").value!==b.dataset.c;$("fC").value=liga?b.dataset.c:"";desenha();if(liga)$("lista").scrollIntoView({behavior:"smooth",block:"start"})});
 
   const hr=x=>sel&&x.r[0]!==sel?0:x.h;
   const q=$("fQ").value.trim().toLowerCase(), s=$("fS").value, c=$("fC").value, L=$("fL").value;
