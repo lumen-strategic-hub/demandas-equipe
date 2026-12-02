@@ -71,16 +71,20 @@ function desenha(){
   document.querySelectorAll(".person").forEach(b=>b.onclick=()=>{sel=sel===b.dataset.p?"":b.dataset.p;$("fP").value=sel;desenha()});
 
   const SEMC="Interno (sem cliente)", C={};
-  D.forEach(x=>{const k=x.c||SEMC, o=C[k]||(C[k]={k,n:0,h:0,wk:0,who:{}}), v=x.h||0;
-    o.n++; o.h+=v; if(x.week)o.wk+=v; if(v)o.who[x.r[0]]=(o.who[x.r[0]]||0)+v;});
-  const CL=Object.values(C).sort((a,b)=>b.h-a.h), maxC=Math.max(1,...CL.map(x=>x.h)), totC=CL.reduce((a,x)=>a+x.h,0)||1, selC=$("fC").value;
+  D.forEach(x=>{const k=x.c||SEMC, o=C[k]||(C[k]={k,n:0,nw:0,h:0,wk:0,who:{}}), v=x.h||0;
+    o.n++; o.h+=v; if(x.week){o.wk+=v;o.nw++; if(v)o.who[x.r[0]]=(o.who[x.r[0]]||0)+v;}});
+  const tetoDe=k=>TETO[k]!=null?TETO[k]:null;
+  const CL=Object.values(C).sort((a,b)=>(tetoDe(b.k)??-1)-(tetoDe(a.k)??-1)||b.wk-a.wk);
+  const maxC=Math.max(1,...CL.map(x=>Math.max(x.wk,tetoDe(x.k)||0))), selC=$("fC").value;
+  const comT=CL.filter(x=>tetoDe(x.k)!=null), somaT=comT.reduce((a,x)=>a+tetoDe(x.k),0), wkCli=comT.reduce((a,x)=>a+x.wk,0), wkInt=CL.filter(x=>tetoDe(x.k)==null).reduce((a,x)=>a+x.wk,0);
+  $("cliResumo").innerHTML=somaT?`Pelo que os clientes pagam, a Lumen tem <b>${fh(somaT)} por semana</b> para dedicar a eles. Esta semana há <b>${fh(wkCli)}</b> de trabalho de cliente (${Math.round(wkCli/somaT*100)}% disso) e mais <b>${fh(wkInt)}</b> de trabalho interno e de clientes sem mensalidade.`:"";
   $("cli").innerHTML=CL.map(x=>{
-    const tt=TETO[x.k]!=null?TETO[x.k]:null, over=tt!=null&&x.wk>tt;
+    const tt=tetoDe(x.k), over=tt!=null&&x.wk>tt, pct=tt?Math.round(x.wk/tt*100):null;
     const who=Object.entries(x.who).sort((a,b)=>b[1]-a[1]).map(([p,v])=>p+" "+fh(v)).join(" · ");
     return `<button class="crow ${selC===(x.k===SEMC?"-":x.k)?"on":""}" data-c="${esc(x.k===SEMC?"-":x.k)}">
-      <div class="cn">${esc(x.k)}<small>${x.n} demanda${x.n>1?"s":""} · ${Math.round(x.h/totC*100)}% das horas em aberto</small></div>
-      <div><div class="cbar">${tt!=null?`<b style="left:${Math.min(100,tt/maxC*100)}%"></b>`:""}<i style="width:${x.wk/maxC*100}%;background:${over?"var(--red)":"var(--gold)"}"></i><i style="width:${(x.h-x.wk)/maxC*100}%;background:var(--todo)"></i></div><div class="cwho">${esc(who||"sem horas estimadas")}</div></div>
-      <div class="cnum">${fh(x.h)}<small>em aberto</small><small class="${over?"late":""}">${fh(x.wk)} até sexta${tt!=null?" · teto "+fh(tt):""}</small>${over?`<small class="late">passou ${fh(x.wk-tt)} do teto</small>`:""}</div>
+      <div class="cn">${esc(x.k)}<small>${x.nw} demanda${x.nw===1?"":"s"} esta semana · ${x.n} em aberto</small></div>
+      <div><div class="cbar">${tt!=null?`<b style="left:${Math.min(100,tt/maxC*100)}%"></b>`:""}<i style="width:${x.wk/maxC*100}%;background:${over?"var(--red)":"var(--gold)"}"></i></div><div class="cwho">${esc(who||"nada com prazo esta semana")}</div></div>
+      <div class="cnum ${over?"late":""}">${fh(x.wk)}<small class="${over?"late":""}">${tt!=null?"de "+fh(tt)+" na semana · "+pct+"%":"esta semana · sem teto"}</small><small>${fh(x.h)} contando as próximas semanas</small></div>
     </button>`}).join("");
   document.querySelectorAll(".crow").forEach(b=>b.onclick=()=>{const liga=$("fC").value!==b.dataset.c;$("fC").value=liga?b.dataset.c:"";desenha();if(liga)$("lista").scrollIntoView({behavior:"smooth",block:"start"})});
 
