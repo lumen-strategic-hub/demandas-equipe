@@ -59,30 +59,6 @@ h2{font:700 17px Manrope,sans-serif;margin:34px 0 12px;color:var(--gold);letter-
 .cnum{text-align:right;font:800 18px Manrope,sans-serif;font-variant-numeric:tabular-nums}
 .cnum small{display:block;font:400 12.5px Inter;color:var(--mut);margin-top:2px}
 @media(max-width:760px){.crow{grid-template-columns:minmax(0,1fr) 96px}.crow>div:nth-child(2){grid-column:1/3;grid-row:2}}
-.sm-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.sm-quem{display:flex;gap:6px}
-.sm-quem button{background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:20px;padding:7px 16px;font:inherit;cursor:pointer}
-.sm-quem button.on{background:var(--gold);border-color:var(--gold);color:#14202f;font-weight:600}
-.sm-tot{color:var(--mut);font-size:14px}.sm-tot b{color:var(--txt)}
-.sm-dica{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:11px 14px;margin-bottom:12px;font-size:14.5px}
-.sm-dica:empty{display:none}
-.sm{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
-.bk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.bk.run{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
-.bk .go{background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0}
-.bk .bn{font:700 16px Manrope,sans-serif;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.bk .bn span{font:600 11.5px Inter;padding:3px 8px;border-radius:20px;background:#0b1422;color:var(--mut);white-space:nowrap}
-.bk.run .bn span{background:var(--gold);color:#14202f}
-.bk .bh{font:800 26px Manrope,sans-serif;margin-top:4px}
-.bk .bh small{font:500 13px Inter;color:var(--mut)}
-.bk .bh u{text-decoration:underline dotted;cursor:pointer;text-underline-offset:3px}
-.bbar{height:10px;border-radius:6px;background:#0b1422;overflow:hidden}
-.bbar i{display:block;height:100%;border-radius:6px}
-.bk .bs{font-size:12.5px;color:var(--mut);min-height:18px}
-.bk .bs.warn{color:var(--wait);font-weight:600}.bk .bs.over{color:var(--red);font-weight:600}.bk .bs.ok{color:var(--green);font-weight:600}
-.bk .adj{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mut)}
-.bk .adj button{background:#0b1422;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:3px 9px;font:inherit;font-size:12px;cursor:pointer}
-.bk .adj button:hover{color:var(--txt);border-color:var(--gold)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:12px;padding:3px 8px;border-radius:20px;background:#0b1422;color:var(--mut);white-space:nowrap}
 .chip.red{color:var(--red)}
@@ -123,21 +99,6 @@ label.tg{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13.5
   <h1>Demandas da equipe</h1>
   <div class="sub" id="upd">Carregando…</div>
 
-  <h2>Minha semana</h2>
-  <div class="sm-top">
-    <div class="sm-quem" id="smQuem"></div>
-    <div class="sm-tot" id="smTot"></div>
-  </div>
-  <div class="sm-dica" id="smDica"></div>
-  <div class="sm" id="sm"></div>
-  <div class="legend">
-    <span><i style="background:var(--green)"></i>Dentro do orçamento</span>
-    <span><i style="background:var(--wait)"></i>Quase no limite (75% ou mais)</span>
-    <span><i style="background:var(--red)"></i>Passou</span>
-    <span>Toque no balde para ligar o cronômetro; toque em outro para trocar. Toque no número de horas para mudar o orçamento.</span>
-  </div>
-
-  <h2>Equipe</h2>
   <div class="kpis" id="kpis"></div>
 
   <h2>Carga por pessoa</h2>
@@ -147,16 +108,6 @@ label.tg{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13.5
     <span><i style="background:var(--wait)"></i>Esperando alguém</span>
     <span><i style="background:var(--todo)"></i>Não começou</span>
     <span>Toque numa pessoa para ver só as demandas dela.</span>
-  </div>
-
-  <h2>Esforço por cliente nesta semana</h2>
-  <div class="count" id="cliResumo"></div>
-  <div class="cli" id="cli"></div>
-  <div class="legend">
-    <span><i style="background:var(--gold)"></i>Horas desta semana (atrasadas + prazo até sexta)</span>
-    <span><i style="background:var(--txt);width:2px;height:12px;border-radius:2px"></i>Horas que o cliente tem por semana</span>
-    <span><i style="background:var(--red)"></i>Passou do teto</span>
-    <span>Toque num cliente para ver as demandas dele.</span>
   </div>
 
   <h2 id="lista">Demandas</h2>
@@ -170,8 +121,17 @@ label.tg{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13.5
   <div class="count" id="count"></div>
   <div class="tbl" id="tbl"></div>
 
+  <h2>Esforço por cliente nesta semana</h2>
+  <div class="count" id="cliResumo"></div>
+  <div class="cli" id="cli"></div>
+  <div class="legend">
+    <span><i style="background:var(--gold)"></i>Horas desta semana (atrasadas + prazo até sexta)</span>
+    <span><i style="background:var(--txt);width:2px;height:12px;border-radius:2px"></i>Horas que o cliente tem por semana</span>
+    <span><i style="background:var(--red)"></i>Passou do teto</span>
+    <span>Toque num cliente para ver as demandas dele.</span>
+  </div>
+
   <div class="note">
-    "Minha semana" registra o tempo que você realmente trabalhou em cada frente, de segunda a domingo. Em "Construir Lumen" o número é uma meta a alcançar; nos outros baldes é um limite. Esqueceu o cronômetro? Use −15 e +15 para acertar. Cronômetro ligado por mais de 10 horas é descartado.<br>
     Estimativa = só o tempo de mão na massa do responsável. Passar a tarefa adiante ou cobrar conta 5 minutos. Acompanhar conta 0: a demanda fica no radar, mas não toma tempo (vale para toda demanda com status "Acompanhar"). O tempo de terceirizados e de espera pelo cliente não entra. A IA sugere e o responsável corrige no campo <b>Estimativa</b> do Notion, escrevendo do jeito que fala: "15 min", "1 hora", "1h30".<br>
     Demanda com mais de um responsável: as horas vão inteiras para o primeiro nome (quem executa); os demais só acompanham e ficam com 0. Demanda recorrente conta as horas de uma ocorrência.<br>
     "Para hoje" soma as horas das demandas atrasadas com as que têm prazo hoje; fica vermelho quando passa de 8h, sinal de que há datas para realocar no Notion.<br>
