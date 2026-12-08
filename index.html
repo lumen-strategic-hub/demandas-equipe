@@ -121,22 +121,11 @@ label.tg{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13.5
   <div class="count" id="count"></div>
   <div class="tbl" id="tbl"></div>
 
-  <h2>Esforço por cliente nesta semana</h2>
-  <div class="count" id="cliResumo"></div>
-  <div class="cli" id="cli"></div>
-  <div class="legend">
-    <span><i style="background:var(--gold)"></i>Horas desta semana (atrasadas + prazo até sexta)</span>
-    <span><i style="background:var(--txt);width:2px;height:12px;border-radius:2px"></i>Horas que o cliente tem por semana</span>
-    <span><i style="background:var(--red)"></i>Passou do teto</span>
-    <span>Toque num cliente para ver as demandas dele.</span>
-  </div>
 
   <div class="note">
     Estimativa = só o tempo de mão na massa do responsável. Passar a tarefa adiante ou cobrar conta 5 minutos. Acompanhar conta 0: a demanda fica no radar, mas não toma tempo (vale para toda demanda com status "Acompanhar"). O tempo de terceirizados e de espera pelo cliente não entra. A IA sugere e o responsável corrige no campo <b>Estimativa</b> do Notion, escrevendo do jeito que fala: "15 min", "1 hora", "1h30".<br>
     Demanda com mais de um responsável: as horas vão inteiras para o primeiro nome (quem executa); os demais só acompanham e ficam com 0. Demanda recorrente conta as horas de uma ocorrência.<br>
     "Para hoje" soma as horas das demandas atrasadas com as que têm prazo hoje; fica vermelho quando passa de 8h, sinal de que há datas para realocar no Notion.<br>
-    "Esforço por cliente" soma as horas das demandas abertas ligadas a cada cliente (as internas ficam em Lumen Hub ou em "Interno, sem cliente") e mostra com quem estão. O número grande é o trabalho desta semana (atrasado + com prazo até sexta) e o percentual é quanto isso ocupa das horas semanais do cliente.<br>
-    "Teto" é o máximo de horas por semana para cada cliente, proporcional ao que ele paga. Compara com o que vence até sexta; passou do teto, a linha fica vermelha.<br>
     "Vence até sexta" soma o que está atrasado com o que tem prazo até o fim desta semana.
   </div>
 </div>
